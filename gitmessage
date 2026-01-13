@@ -1,1 +1,24 @@
-/Users/angelo-f/.gitmessage
+
+# feat:      A new feature
+# fix:       A bug fix
+# remove:    Remove code
+# refactor:  Improve code without changing external behavior
+# style:     Changes that do not affect the meaning of the code
+#            (white-space, formatting, missing semi-colons, etc.)
+# test:      Adding and revising tests
+# docs:      Documentation only changes
+# chore:     Changes to auxiliary tools and libraries
+#            such as documentation generation and dependency versions
+# ci:        Changes to automated workflows like in GitHub Actions
+# build:     Changes to the build process
+# perf:      A code change that improves performance
+# revert:    Revert commits
+# merge:     Merge branches
+
+# Whatever you place as a commit message, always
+# read it as: <type>(optional scope): <infinitive verb start>
+# example:
+#   fix: prevent tally counter integer from overflowing
+#   feat(server): allow receiving multiline commands
+#
+# reference @ https://www.conventionalcommits.org/en/v1.0.0/

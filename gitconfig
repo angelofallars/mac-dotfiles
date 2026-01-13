@@ -1,1 +1,31 @@
-/Users/angelo-f/.gitconfig
+[user]
+	email = ba.fallaria@gmail.com
+	name = Angelo Fallaria
+[init]
+	defaultBranch = main
+[commit]
+    template = ~/.gitmessage
+[core]
+    excludesfile = ~/.gitexclude
+[pull]
+	rebase = true
+[includeIf "gitdir:~/projects/work/"]
+    path = ~/projects/work/gitconfig
+
+# ;;; difftastic
+# [diff]
+#     external = difft
+#     tool = difftastic
+# [difftool]
+#     prompt = false
+# [difftool "difftastic"]
+#     cmd = difft "$LOCAL" "$REMOTE"
+
+[pager]
+    diff = true
+    difftool = true
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
