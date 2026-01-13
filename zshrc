@@ -1,4 +1,3 @@
-HISTFILE=~/.histfile
 HISTSIZE=1000000000
 SAVEHIST=1000000000
 
@@ -297,9 +296,9 @@ edit () {
 
     case $1 in
 
-        "zsh")     nvim ~/.config/.zshrc && \
+        "zsh")     nvim ~/.config/zshrc && \
                    source ~/.zshrc ;;
-       "tmux")     nvim ~/.config/.tmux.conf && \
+       "tmux")     nvim ~/.config/tmux.conf && \
                    tmux source-file ~/.tmux.conf ;;
    "neofetch")     nvim ~/.config/neofetch/config.conf ;;
      "neovim")     nvim ~/.config/nvim/init.lua ;;
@@ -425,7 +424,6 @@ zinit light zsh-users/zsh-completions
 zinit ice wait lucid
 zinit light zsh-users/zsh-syntax-highlighting
 zinit ice wait lucid
-zinit light unixorn/fzf-zsh-plugin
 # }}}
 
 
