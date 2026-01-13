@@ -1,0 +1,14 @@
+snippet ft "func method with trace"
+   func (${1:receiver} ${2:type}) ${3:funcName}(${4:args}) ${5:returnType} {
+      ctx, done := trace.Register(ctx, "${6:service}.${2}.${3}")
+      defer done(nil) //nolint: errcheck
+		${7}
+	}
+	${0}
+
+snippet tre "trace"
+   ctx, done := trace.Register(ctx, "${1:service}.${2:type}.${3:funcName}")
+   defer done(nil) //nolint: errcheck
+
+snippet jt "json tag"
+   \`json:"${1:fieldName}"\`

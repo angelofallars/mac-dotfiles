@@ -1,0 +1,11 @@
+#!/usr/bin/env zsh
+
+source ~/.zshrc
+
+fzf \
+   --header="🚀 CHOOSE YOUR LANDING ZONE!" \
+   --preview="bat {} -p --color=always" \
+   --height="100%" \
+   | xargs nvim
+
+zsh
