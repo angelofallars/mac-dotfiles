@@ -44,6 +44,8 @@ require("conform").setup({
 
 		terraform = { "terraform_fmt" },
 
+		inko = { "inko" },
+
 		["_"] = { "trim_whitespace", "trim_newlines" },
 	},
 	format_after_save = {

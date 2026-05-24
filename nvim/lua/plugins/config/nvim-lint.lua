@@ -11,6 +11,10 @@ local vale = lint.linters.vale
 lint.linters_by_ft = {
 	markdown = { "markdownlint" },
 	zsh = { "zsh" },
+	js = { "eslint" },
+	ts = { "eslint" },
+	jsx = { "eslint" },
+	tsx = { "eslint" },
 }
 
 vim.api.nvim_create_autocmd({ "BufWritePost", "BufEnter", "InsertLeave" }, {

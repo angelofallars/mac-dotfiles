@@ -481,6 +481,10 @@ require("lazy").setup({
 		end,
 	},
 
+	{
+		"inko-lang/inko.vim",
+	},
+
 	-- {
 	--    "iabdelkareem/csharp.nvim",
 	--    dependencies = {

@@ -30,6 +30,17 @@ require("telescope").setup({
 		},
 
 		borderchars = { " ", " ", " ", " ", " ", " ", " ", " " },
+
+		vimgrep_arguments = {
+			"rg",
+			"--color=never",
+			"--no-heading",
+			"--with-filename",
+			"--line-number",
+			"--column",
+			"--hidden",
+			"--smart-case",
+		},
 	},
 
 	pickers = {
@@ -40,6 +51,15 @@ require("telescope").setup({
 		-- }
 		-- Now the picker_config_key will be applied every time you call this
 		-- builtin picker
+		find_files = {
+			hidden = true,
+		},
+		live_grep = {
+			file_ignore_patterns = { "node_modules", ".git", ".venv" },
+			additional_args = function(_)
+				return { "--hidden" }
+			end,
+		},
 	},
 
 	extensions = {
