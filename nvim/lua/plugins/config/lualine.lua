@@ -1,22 +1,5 @@
 -- Get Git path of current file
 local filename_custom = require("lualine.custom_component.filename")
-local custom_catppuccin = require("lualine.themes.catppuccin")
-
-custom_catppuccin.insert.b.fg = "#a6e3a1"
-custom_catppuccin.normal.c.fg = "#9399b2"
-
-custom_catppuccin.normal.b.bg = "#313244"
-custom_catppuccin.insert.b.bg = "#313244"
-custom_catppuccin.visual.b.bg = "#313244"
-custom_catppuccin.replace.b.bg = "#313244"
-custom_catppuccin.terminal.b.bg = "#313244"
-custom_catppuccin.command.b.bg = "#313244"
-custom_catppuccin.command.b.bg = "#313244"
-
-custom_catppuccin.normal.c.bg = ""
-custom_catppuccin.inactive.a.bg = ""
-custom_catppuccin.inactive.b.bg = ""
-custom_catppuccin.inactive.c.bg = ""
 
 -- vim.g.gitblame_display_virtual_text = 0 -- Disable virtual text
 -- local git_blame = require("gitblame")
@@ -24,7 +7,7 @@ custom_catppuccin.inactive.c.bg = ""
 require("lualine").setup({
 	options = {
 		icons_enabled = true,
-		theme = custom_catppuccin,
+		theme = "catppuccin-nvim",
 		component_separators = { left = "", right = "" },
 		section_separators = { left = "", right = "" },
 		disabled_filetypes = {

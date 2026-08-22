@@ -4,6 +4,8 @@ end
 
 local base_minus_1 = "#262637"
 
+local C = require("catppuccin.palettes").get_palette("mocha")
+
 require("catppuccin").setup({
 	flavour = "mocha", -- latte, frappe, macchiato, mocha
 	background = { -- :h background
@@ -186,6 +188,38 @@ require("catppuccin").setup({
 		notify = true,
 		mini = false,
 		fidget = true,
+		lualine = {
+			normal = {
+				a = { bg = C.blue, fg = C.mantle, gui = "bold" },
+				b = { bg = "#313244", fg = C.blue },
+				c = { bg = "", fg = "#9399b2" },
+			},
+			insert = {
+				a = { bg = C.green, fg = C.base, gui = "bold" },
+				b = { bg = "#313244", fg = "#a6e3a1" },
+			},
+			terminal = {
+				a = { bg = C.green, fg = C.base, gui = "bold" },
+				b = { bg = "#313244", fg = C.green },
+			},
+			command = {
+				a = { bg = C.peach, fg = C.base, gui = "bold" },
+				b = { bg = "#313244", fg = C.peach },
+			},
+			visual = {
+				a = { bg = C.mauve, fg = C.base, gui = "bold" },
+				b = { bg = "#313244", fg = C.mauve },
+			},
+			replace = {
+				a = { bg = C.red, fg = C.base, gui = "bold" },
+				b = { bg = "#313244", fg = C.red },
+			},
+			inactive = {
+				a = { bg = "", fg = C.blue },
+				b = { bg = "", fg = C.surface1, gui = "bold" },
+				c = { bg = "", fg = C.overlay0 },
+			},
+		},
 		headlines = true,
 		which_key = true,
 		noice = true,

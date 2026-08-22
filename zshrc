@@ -46,6 +46,7 @@ alias gmapo="git commit --amend && git push --set-upstream origin \$(git rev-par
 alias gman="git commit --amend --no-edit"
 alias gmanps="git commit --amend --no-edit && git push"
 alias gmanpo="git commit --amend --no-edit && git push --set-upstream origin \$(git rev-parse --abbrev-ref HEAD)"
+alias gmanpo="git commit --amend --no-edit && git push --set-upstream origin \$(git rev-parse --abbrev-ref HEAD) --force"
 
 gam() {
     git add "$@" && git commit
@@ -66,6 +67,13 @@ alias ga.ma="git add . && git commit --amend"
 alias ga.man="git add . && git commit --amend --no-edit"
 alias ga.mps="git add . && git commit && git push"
 alias ga.mpo="git add . && git commit && git push --set-upstream origin \$(git rev-parse --abbrev-ref HEAD)"
+
+alias ga..="git add .."
+alias ga..m="git add .. && git commit"
+alias ga..ma="git add .. && git commit --amend"
+alias ga..man="git add .. && git commit --amend --no-edit"
+alias ga..mps="git add .. && git commit && git push"
+alias ga..mpo="git add .. && git commit && git push --set-upstream origin \$(git rev-parse --abbrev-ref HEAD)"
 
 alias gar='git add "$(git rev-parse --show-toplevel)/"'
 alias garm='git add "$(git rev-parse --show-toplevel)/" && git commit'
@@ -266,11 +274,20 @@ gtn() {
   fi
 }
 
+alias ignore='git update-index --assume-unchanged'
+alias unignore='git update-index --no-assume-unchanged'
+
+alias t='task'
+alias ta='task add'
+alias tc='task context'
+alias tcn='task context none'
+alias tas='task +ACTIVE stop'
+alias tls='task +LATEST start'
+
 alias xd='cd "$(git rev-parse --show-toplevel 2>/dev/null || echo .)"'
 
 alias cp="cp -iv"
 alias rms="/bin/rm"
-alias rm="rm -v"
 alias mv="mv -iv"
 
 alias ssh='TERM=xterm-256color ssh'
@@ -279,6 +296,10 @@ alias vi='nvim'
 alias vim='nvim -u NORC'
 
 alias tf="terraform"
+
+loadenv() {
+    set -o allexport; source "$1"; set +o allexport
+}
 
 toc() {
     local file="$1"
@@ -625,3 +646,42 @@ swap_symlink_with_target() {
 
   return 0
 }
+
+review() {
+  if [ "$#" -eq 0 ]; then
+    printf 'usage: review <shell command>\n' >&2
+    return 2
+  fi
+
+  local prompt
+  prompt="$(cat <<EOF
+review the output of the following command.
+
+identify:
+- bugs
+- regressions
+- security risks
+- performance issues
+- missing tests
+
+do NOT run any kinds of tests. only review them.
+
+report findings ordered by severity. include file and line references where possible.
+
+!$*
+EOF
+)"
+
+  opencode run \
+    --model "openai/gpt-5.6-sol-fast" \
+    --agent "plan" \
+    --variant "high" \
+    --thinking "false" \
+    "$prompt"
+}
+
+
+export OPENCODE_EXPERIMENTAL_LSP_TOOL=true
+export OPENCODE_ENABLE_EXA=1
+
+export PATH="$PATH:/Users/angelo-f/Library/Application Support/ivm/bin"
