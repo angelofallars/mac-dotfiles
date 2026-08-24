@@ -39,6 +39,7 @@ automatically-unhide-macos-hidden-apps = true
 
 # Possible values: (qwerty|dvorak|colemak)
 # See https://nikitabobko.github.io/AeroSpace/guide#key-mapping
+# keybinding-layout = 'colemak-dh'
 [key-mapping]
     preset = 'qwerty'
 

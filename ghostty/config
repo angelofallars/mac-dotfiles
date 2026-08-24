@@ -56,10 +56,10 @@ window-padding-y = 8
 background-opacity = 1
 background-blur = 20
 background-image = "~/Downloads/frieren-wallpaper-3.png"
-background-image-opacity = 0.25
-custom-shader = ~/software/ghostty-shaders/matrix-rain-2d.glsl
-custom-shader = ~/software/ghostty-cursor-shaders/cursor_tail.glsl
-custom-shader = ~/software/ghostty-cursor-shaders/sonic_boom_cursor.glsl
+background-image-opacity = 0.12
+custom-shader = ~/.config/ghostty/shaders/matrix-rain-2d.glsl
+custom-shader = ~/.config/ghostty/shaders/cursor_tail.glsl
+custom-shader = ~/.config/ghostty/shaders/sonic_boom_cursor.glsl
 
 gtk-single-instance = true
 confirm-close-surface = false
